@@ -254,11 +254,11 @@ namespace StudentManagementApp
             }
         }
 
-        private void button5_Click_1(object sender, EventArgs e)
+        private void button15_Click(object sender, EventArgs e)
         {
             try
             {
-                
+
                 Form1_Load(sender, e);
             }
             catch (Exception ex)

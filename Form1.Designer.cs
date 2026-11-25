@@ -44,6 +44,7 @@
             textBox1 = new TextBox();
             panel7 = new Panel();
             panel1 = new Panel();
+            label2 = new Label();
             ExportButton = new Button();
             ImportButton = new Button();
             panel2 = new Panel();
@@ -61,18 +62,18 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.BackColor = Color.CornflowerBlue;
-            label1.Font = new Font("Segoe UI Symbol", 20.25F, FontStyle.Bold | FontStyle.Underline, GraphicsUnit.Point, 0);
-            label1.ForeColor = Color.AliceBlue;
-            label1.Location = new Point(298, 27);
+            label1.BackColor = Color.Transparent;
+            label1.Font = new Font("Times New Roman", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.ForeColor = Color.Black;
+            label1.Location = new Point(249, 28);
             label1.Name = "label1";
-            label1.Size = new Size(402, 37);
+            label1.Size = new Size(505, 31);
             label1.TabIndex = 0;
-            label1.Text = "Students Management System⁭";
+            label1.Text = "Students Management System⁭ Application";
             // 
             // dataGridView1
             // 
-            dataGridView1.BackgroundColor = Color.RoyalBlue;
+            dataGridView1.BackgroundColor = Color.Thistle;
             dataGridView1.BorderStyle = BorderStyle.Fixed3D;
             dataGridView1.CellBorderStyle = DataGridViewCellBorderStyle.Raised;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -126,7 +127,7 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Segoe UI", 9.75F, FontStyle.Underline, GraphicsUnit.Point, 0);
-            label3.ForeColor = SystemColors.ButtonHighlight;
+            label3.ForeColor = Color.Black;
             label3.Location = new Point(-2, 10);
             label3.Name = "label3";
             label3.Size = new Size(89, 17);
@@ -135,7 +136,7 @@
             // 
             // panel6
             // 
-            panel6.BackColor = Color.RoyalBlue;
+            panel6.BackColor = Color.LightYellow;
             panel6.BorderStyle = BorderStyle.Fixed3D;
             panel6.Controls.Add(button15);
             panel6.Controls.Add(label5);
@@ -153,12 +154,13 @@
             button15.TabIndex = 3;
             button15.Text = "Search";
             button15.UseVisualStyleBackColor = true;
+            button15.Click += button15_Click;
             // 
             // label5
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Segoe UI", 9.75F, FontStyle.Underline, GraphicsUnit.Point, 0);
-            label5.ForeColor = SystemColors.ButtonFace;
+            label5.ForeColor = SystemColors.ActiveCaptionText;
             label5.Location = new Point(103, 7);
             label5.Name = "label5";
             label5.Size = new Size(104, 17);
@@ -174,7 +176,7 @@
             // 
             // panel7
             // 
-            panel7.BackColor = Color.RoyalBlue;
+            panel7.BackColor = Color.Ivory;
             panel7.BorderStyle = BorderStyle.Fixed3D;
             panel7.Controls.Add(label3);
             panel7.Controls.Add(comboBox1);
@@ -185,18 +187,30 @@
             // 
             // panel1
             // 
-            panel1.BackColor = Color.RoyalBlue;
+            panel1.BackColor = Color.LightYellow;
             panel1.BorderStyle = BorderStyle.Fixed3D;
+            panel1.Controls.Add(label2);
             panel1.Controls.Add(ExportButton);
             panel1.Controls.Add(ImportButton);
-            panel1.Location = new Point(668, 290);
+            panel1.Location = new Point(665, 276);
             panel1.Name = "panel1";
-            panel1.Size = new Size(330, 128);
+            panel1.Size = new Size(330, 176);
             panel1.TabIndex = 21;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Segoe UI", 9.75F, FontStyle.Underline, GraphicsUnit.Point, 0);
+            label2.ForeColor = SystemColors.ActiveCaptionText;
+            label2.Location = new Point(103, 23);
+            label2.Name = "label2";
+            label2.Size = new Size(131, 17);
+            label2.TabIndex = 4;
+            label2.Text = "Choose your option :";
             // 
             // ExportButton
             // 
-            ExportButton.Location = new Point(55, 38);
+            ExportButton.Location = new Point(44, 60);
             ExportButton.Name = "ExportButton";
             ExportButton.Size = new Size(90, 38);
             ExportButton.TabIndex = 1;
@@ -206,7 +220,7 @@
             // 
             // ImportButton
             // 
-            ImportButton.Location = new Point(183, 38);
+            ImportButton.Location = new Point(185, 60);
             ImportButton.Name = "ImportButton";
             ImportButton.Size = new Size(90, 38);
             ImportButton.TabIndex = 0;
@@ -216,7 +230,7 @@
             // 
             // panel2
             // 
-            panel2.BackColor = Color.RoyalBlue;
+            panel2.BackColor = Color.LightYellow;
             panel2.BorderStyle = BorderStyle.Fixed3D;
             panel2.Controls.Add(button5);
             panel2.Controls.Add(button3);
@@ -235,7 +249,6 @@
             button5.TabIndex = 2;
             button5.Text = "Refresh";
             button5.UseVisualStyleBackColor = true;
-            button5.Click += button5_Click_1;
             // 
             // button3
             // 
@@ -271,7 +284,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.LightSteelBlue;
+            BackColor = Color.Lavender;
             BackgroundImageLayout = ImageLayout.Center;
             ClientSize = new Size(1010, 598);
             Controls.Add(panel2);
@@ -290,6 +303,7 @@
             panel7.ResumeLayout(false);
             panel7.PerformLayout();
             panel1.ResumeLayout(false);
+            panel1.PerformLayout();
             panel2.ResumeLayout(false);
             ResumeLayout(false);
             PerformLayout();
@@ -320,5 +334,6 @@
         private Button button3;
         private Button button4;
         private Button button2;
+        private Label label2;
     }
 }

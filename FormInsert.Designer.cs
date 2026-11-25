@@ -47,7 +47,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.BackColor = SystemColors.ActiveCaption;
+            label1.BackColor = Color.FloralWhite;
             label1.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label1.Location = new Point(181, 9);
             label1.Name = "label1";
@@ -166,6 +166,8 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            BackColor = Color.LemonChiffon;
             ClientSize = new Size(578, 439);
             Controls.Add(button1);
             Controls.Add(textBox4);
@@ -183,6 +185,7 @@
             Controls.Add(label1);
             Name = "FormInsert";
             Text = "FormInsert";
+            Load += FormInsert_Load;
             ResumeLayout(false);
             PerformLayout();
         }

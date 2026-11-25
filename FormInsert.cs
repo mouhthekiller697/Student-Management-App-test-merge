@@ -122,6 +122,9 @@ namespace StudentManagementApp
             this.Close();
         }
 
+        private void FormInsert_Load(object sender, EventArgs e)
+        {
 
+        }
     }
 }

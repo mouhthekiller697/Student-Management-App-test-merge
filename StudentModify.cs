@@ -11,22 +11,74 @@ namespace StudentManagementApp
         private readonly string filePath = @"C:\Users\Admin\source\repos\StudentManagementApp\data.txt";
         private readonly string originalID;
 
+        // Starting values when the form opens
+        private readonly string startId;
+        private readonly string startFirstName;
+        private readonly string startLastName;
+        private readonly string startBirthDate;
+        private readonly string startAddress;
+        private readonly string startEmail;
+
+        // Tracks whether the user changed anything
+        private bool hasChanges = false;
+        private bool isSettingText = false;
+
         public StudentModify()
         {
             InitializeComponent();
+            button2.Enabled = false;
+            HookTextChangedEvents();
         }
 
         public StudentModify(string id, string firstName, string lastName, string birthDate, string address, string email)
         {
             InitializeComponent();
+            HookTextChangedEvents();
 
             originalID = id;
-            textBox1.Text = id;
-            textBox2.Text = firstName;
-            textBox3.Text = lastName;
-            textBox4.Text = birthDate;
-            richTextBox1.Text = address;
-            textBox5.Text = email;
+            startId = id;
+            startFirstName = firstName;
+            startLastName = lastName;
+            startBirthDate = birthDate;
+            startAddress = address;
+            startEmail = email;
+
+            PutOriginalValuesInBoxes();
+        }
+
+        private void HookTextChangedEvents()
+        {
+            textBox1.TextChanged += FieldChanged;
+            textBox2.TextChanged += FieldChanged;
+            textBox3.TextChanged += FieldChanged;
+            textBox4.TextChanged += FieldChanged;
+            richTextBox1.TextChanged += FieldChanged;
+            textBox5.TextChanged += FieldChanged;
+        }
+
+        private void FieldChanged(object sender, EventArgs e)
+        {
+            if (isSettingText) return;
+
+            hasChanges = true;
+            button2.Enabled = true;
+        }
+
+        private void PutOriginalValuesInBoxes()
+        {
+            isSettingText = true;
+
+            textBox1.Text = startId;
+            textBox2.Text = startFirstName;
+            textBox3.Text = startLastName;
+            textBox4.Text = startBirthDate;
+            richTextBox1.Text = startAddress;
+            textBox5.Text = startEmail;
+
+            isSettingText = false;
+
+            hasChanges = false;
+            button2.Enabled = false;
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -37,7 +89,6 @@ namespace StudentManagementApp
             string dateText = textBox4.Text.Trim();
             string address = richTextBox1.Text.Trim();
             string email = textBox5.Text.Trim();
-
 
             if (!int.TryParse(idText, out int newStudentId))
             {
@@ -102,7 +153,6 @@ namespace StudentManagementApp
                 return;
             }
 
-  
             if (!File.Exists(filePath))
             {
                 MessageBox.Show("Data file not found.");
@@ -120,7 +170,6 @@ namespace StudentManagementApp
                 string[] parts = lines[i].Split(',');
                 string currentId = parts[0].Trim();
 
-                // Block if changing to an ID already used by another student
                 if (newIdString != originalID?.Trim() && currentId == newIdString)
                 {
                     MessageBox.Show("A student with this Student ID already exists.");
@@ -145,6 +194,21 @@ namespace StudentManagementApp
             File.WriteAllLines(filePath, lines);
             DialogResult = DialogResult.OK;
             Close();
+        }
+        private void button2_Click(object sender, EventArgs e)
+        {
+            if (!hasChanges) return;
+
+            DialogResult choice = MessageBox.Show(
+                "Reset all fields back to the original values?",
+                "Undo",
+                MessageBoxButtons.YesNo
+            );
+
+            if (choice == DialogResult.Yes)
+            {
+                PutOriginalValuesInBoxes();
+            }
         }
     }
 }

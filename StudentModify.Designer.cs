@@ -42,11 +42,12 @@
             label1 = new Label();
             textBox4 = new TextBox();
             textBox5 = new TextBox();
+            button2 = new Button();
             SuspendLayout();
             // 
             // button1
             // 
-            button1.Location = new Point(77, 368);
+            button1.Location = new Point(36, 365);
             button1.Name = "button1";
             button1.Size = new Size(116, 56);
             button1.TabIndex = 27;
@@ -140,9 +141,9 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.BackColor = SystemColors.ActiveCaption;
+            label1.BackColor = Color.GhostWhite;
             label1.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label1.Location = new Point(132, 23);
+            label1.Location = new Point(139, 24);
             label1.Name = "label1";
             label1.Size = new Size(357, 30);
             label1.TabIndex = 14;
@@ -162,11 +163,23 @@
             textBox5.Size = new Size(209, 23);
             textBox5.TabIndex = 28;
             // 
+            // button2
+            // 
+            button2.Location = new Point(178, 368);
+            button2.Name = "button2";
+            button2.Size = new Size(116, 53);
+            button2.TabIndex = 29;
+            button2.Text = "Undo";
+            button2.UseVisualStyleBackColor = true;
+            button2.Click += button2_Click;
+            // 
             // StudentModify
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(192, 192, 255);
             ClientSize = new Size(637, 450);
+            Controls.Add(button2);
             Controls.Add(textBox5);
             Controls.Add(button1);
             Controls.Add(textBox4);
@@ -203,5 +216,6 @@
         private Label label1;
         private TextBox textBox4;
         private TextBox textBox5;
+        private Button button2;
     }
 }
