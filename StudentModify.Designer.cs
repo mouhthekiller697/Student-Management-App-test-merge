@@ -47,6 +47,7 @@
             // 
             // button1
             // 
+            button1.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
             button1.Location = new Point(36, 365);
             button1.Name = "button1";
             button1.Size = new Size(116, 56);
@@ -58,24 +59,27 @@
             // label7
             // 
             label7.AutoSize = true;
+            label7.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
             label7.Location = new Point(328, 371);
             label7.Name = "label7";
-            label7.Size = new Size(42, 15);
+            label7.Size = new Size(45, 15);
             label7.TabIndex = 25;
             label7.Text = "Email :";
             // 
             // label6
             // 
             label6.AutoSize = true;
+            label6.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
             label6.Location = new Point(305, 99);
             label6.Name = "label6";
-            label6.Size = new Size(65, 15);
+            label6.Size = new Size(70, 15);
             label6.TabIndex = 24;
             label6.Text = "Birth Date :";
             // 
             // label5
             // 
             label5.AutoSize = true;
+            label5.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
             label5.Location = new Point(315, 239);
             label5.Name = "label5";
             label5.Size = new Size(55, 15);
@@ -84,6 +88,7 @@
             // 
             // richTextBox1
             // 
+            richTextBox1.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
             richTextBox1.Location = new Point(381, 169);
             richTextBox1.Name = "richTextBox1";
             richTextBox1.Size = new Size(209, 150);
@@ -92,79 +97,88 @@
             // 
             // textBox3
             // 
+            textBox3.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
             textBox3.Location = new Point(118, 248);
             textBox3.Name = "textBox3";
-            textBox3.Size = new Size(100, 23);
+            textBox3.Size = new Size(100, 21);
             textBox3.TabIndex = 20;
             // 
             // textBox2
             // 
+            textBox2.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
             textBox2.Location = new Point(118, 169);
             textBox2.Name = "textBox2";
-            textBox2.Size = new Size(100, 23);
+            textBox2.Size = new Size(100, 21);
             textBox2.TabIndex = 19;
             // 
             // textBox1
             // 
+            textBox1.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
             textBox1.Location = new Point(118, 107);
             textBox1.Name = "textBox1";
-            textBox1.Size = new Size(100, 23);
+            textBox1.Size = new Size(100, 21);
             textBox1.TabIndex = 18;
             // 
             // label4
             // 
             label4.AutoSize = true;
+            label4.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
             label4.Location = new Point(47, 251);
             label4.Name = "label4";
-            label4.Size = new Size(69, 15);
+            label4.Size = new Size(70, 15);
             label4.TabIndex = 17;
             label4.Text = "Last Name :";
             // 
             // label3
             // 
             label3.AutoSize = true;
+            label3.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
             label3.Location = new Point(47, 172);
             label3.Name = "label3";
-            label3.Size = new Size(70, 15);
+            label3.Size = new Size(73, 15);
             label3.TabIndex = 16;
             label3.Text = "First Name :";
             // 
             // label2
             // 
             label2.AutoSize = true;
+            label2.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
             label2.Location = new Point(47, 110);
             label2.Name = "label2";
-            label2.Size = new Size(65, 15);
+            label2.Size = new Size(69, 15);
             label2.TabIndex = 15;
             label2.Text = "StudentID :";
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.BackColor = Color.GhostWhite;
-            label1.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label1.BackColor = Color.Transparent;
+            label1.Font = new Font("Times New Roman", 15.75F, FontStyle.Bold | FontStyle.Underline, GraphicsUnit.Point, 0);
             label1.Location = new Point(139, 24);
             label1.Name = "label1";
-            label1.Size = new Size(357, 30);
+            label1.Size = new Size(338, 24);
             label1.TabIndex = 14;
             label1.Text = "Modify the Informations of a Student";
             // 
             // textBox4
             // 
-            textBox4.Location = new Point(376, 99);
+            textBox4.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
+            textBox4.Location = new Point(376, 102);
             textBox4.Name = "textBox4";
-            textBox4.Size = new Size(209, 23);
+            textBox4.Size = new Size(209, 21);
             textBox4.TabIndex = 26;
             // 
             // textBox5
             // 
+            textBox5.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
             textBox5.Location = new Point(381, 371);
             textBox5.Name = "textBox5";
-            textBox5.Size = new Size(209, 23);
+            textBox5.Size = new Size(209, 21);
             textBox5.TabIndex = 28;
             // 
             // button2
             // 
+            button2.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
             button2.Location = new Point(178, 368);
             button2.Name = "button2";
             button2.Size = new Size(116, 53);
@@ -194,6 +208,7 @@
             Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(label1);
+            FormBorderStyle = FormBorderStyle.FixedToolWindow;
             Name = "StudentModify";
             Text = "StudentModify";
             ResumeLayout(false);

@@ -47,64 +47,71 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.BackColor = Color.FloralWhite;
-            label1.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label1.Location = new Point(181, 9);
+            label1.BackColor = Color.Transparent;
+            label1.Font = new Font("Times New Roman", 20.25F, FontStyle.Bold | FontStyle.Underline, GraphicsUnit.Point, 0);
+            label1.Location = new Point(150, 9);
             label1.Name = "label1";
-            label1.Size = new Size(207, 30);
+            label1.Size = new Size(259, 31);
             label1.TabIndex = 0;
             label1.Text = "Insert a New Student";
             // 
             // label2
             // 
             label2.AutoSize = true;
+            label2.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
             label2.Location = new Point(23, 93);
             label2.Name = "label2";
-            label2.Size = new Size(65, 15);
+            label2.Size = new Size(69, 15);
             label2.TabIndex = 1;
             label2.Text = "StudentID :";
             // 
             // label3
             // 
             label3.AutoSize = true;
+            label3.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
             label3.Location = new Point(22, 166);
             label3.Name = "label3";
-            label3.Size = new Size(70, 15);
+            label3.Size = new Size(73, 15);
             label3.TabIndex = 2;
             label3.Text = "First Name :";
             // 
             // label4
             // 
             label4.AutoSize = true;
+            label4.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
             label4.Location = new Point(23, 234);
             label4.Name = "label4";
-            label4.Size = new Size(69, 15);
+            label4.Size = new Size(70, 15);
             label4.TabIndex = 3;
             label4.Text = "Last Name :";
             // 
             // textBox1
             // 
+            textBox1.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
             textBox1.Location = new Point(94, 90);
             textBox1.Name = "textBox1";
-            textBox1.Size = new Size(100, 23);
+            textBox1.Size = new Size(100, 21);
             textBox1.TabIndex = 4;
             // 
             // textBox2
             // 
+            textBox2.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
             textBox2.Location = new Point(93, 163);
             textBox2.Name = "textBox2";
-            textBox2.Size = new Size(100, 23);
+            textBox2.Size = new Size(100, 21);
             textBox2.TabIndex = 5;
             // 
             // textBox3
             // 
+            textBox3.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
             textBox3.Location = new Point(94, 231);
             textBox3.Name = "textBox3";
-            textBox3.Size = new Size(100, 23);
+            textBox3.Size = new Size(100, 21);
             textBox3.TabIndex = 6;
             // 
             // richTextBox1
             // 
+            richTextBox1.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
             richTextBox1.Location = new Point(357, 152);
             richTextBox1.Name = "richTextBox1";
             richTextBox1.Size = new Size(209, 150);
@@ -114,6 +121,7 @@
             // label5
             // 
             label5.AutoSize = true;
+            label5.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
             label5.Location = new Point(291, 222);
             label5.Name = "label5";
             label5.Size = new Size(55, 15);
@@ -122,38 +130,43 @@
             // 
             // dateTimePicker1
             // 
+            dateTimePicker1.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
             dateTimePicker1.Location = new Point(357, 76);
             dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.Size = new Size(200, 23);
+            dateTimePicker1.Size = new Size(209, 21);
             dateTimePicker1.TabIndex = 9;
             // 
             // label6
             // 
             label6.AutoSize = true;
+            label6.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
             label6.Location = new Point(281, 82);
             label6.Name = "label6";
-            label6.Size = new Size(65, 15);
+            label6.Size = new Size(70, 15);
             label6.TabIndex = 10;
             label6.Text = "Birth Date :";
             // 
             // textBox4
             // 
+            textBox4.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
             textBox4.Location = new Point(357, 351);
             textBox4.Name = "textBox4";
-            textBox4.Size = new Size(209, 23);
+            textBox4.Size = new Size(209, 21);
             textBox4.TabIndex = 12;
             // 
             // label7
             // 
             label7.AutoSize = true;
+            label7.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
             label7.Location = new Point(304, 354);
             label7.Name = "label7";
-            label7.Size = new Size(42, 15);
+            label7.Size = new Size(45, 15);
             label7.TabIndex = 11;
             label7.Text = "Email :";
             // 
             // button1
             // 
+            button1.Font = new Font("Times New Roman", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button1.Location = new Point(53, 351);
             button1.Name = "button1";
             button1.Size = new Size(116, 56);
@@ -183,6 +196,7 @@
             Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(label1);
+            FormBorderStyle = FormBorderStyle.FixedToolWindow;
             Name = "FormInsert";
             Text = "FormInsert";
             Load += FormInsert_Load;

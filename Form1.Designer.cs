@@ -28,6 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             label1 = new Label();
             dataGridView1 = new DataGridView();
             Column1 = new DataGridViewTextBoxColumn();
@@ -63,7 +65,7 @@
             // 
             label1.AutoSize = true;
             label1.BackColor = Color.Transparent;
-            label1.Font = new Font("Times New Roman", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.Font = new Font("Times New Roman", 20.25F, FontStyle.Bold | FontStyle.Underline, GraphicsUnit.Point, 0);
             label1.ForeColor = Color.Black;
             label1.Location = new Point(249, 28);
             label1.Name = "label1";
@@ -76,12 +78,29 @@
             dataGridView1.BackgroundColor = Color.Thistle;
             dataGridView1.BorderStyle = BorderStyle.Fixed3D;
             dataGridView1.CellBorderStyle = DataGridViewCellBorderStyle.Raised;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = SystemColors.Control;
+            dataGridViewCellStyle1.Font = new Font("Times New Roman", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView1.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3, Column4, Email, Column5 });
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = SystemColors.Window;
+            dataGridViewCellStyle2.Font = new Font("Times New Roman", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            dataGridView1.DefaultCellStyle = dataGridViewCellStyle2;
             dataGridView1.Location = new Point(12, 105);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.Size = new Size(644, 369);
             dataGridView1.TabIndex = 4;
+            dataGridView1.TabStop = false;
             // 
             // Column1
             // 
@@ -126,21 +145,22 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Font = new Font("Segoe UI", 9.75F, FontStyle.Underline, GraphicsUnit.Point, 0);
+            label3.Font = new Font("Times New Roman", 9.75F, FontStyle.Bold | FontStyle.Underline, GraphicsUnit.Point, 0);
             label3.ForeColor = Color.Black;
             label3.Location = new Point(-2, 10);
             label3.Name = "label3";
-            label3.Size = new Size(89, 17);
+            label3.Size = new Size(84, 15);
             label3.TabIndex = 14;
             label3.Text = "Enter to Sort :";
             // 
             // panel6
             // 
-            panel6.BackColor = Color.LightYellow;
+            panel6.BackColor = Color.Beige;
             panel6.BorderStyle = BorderStyle.Fixed3D;
             panel6.Controls.Add(button15);
             panel6.Controls.Add(label5);
             panel6.Controls.Add(textBox1);
+            panel6.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
             panel6.Location = new Point(665, 458);
             panel6.Name = "panel6";
             panel6.Size = new Size(330, 128);
@@ -159,11 +179,11 @@
             // label5
             // 
             label5.AutoSize = true;
-            label5.Font = new Font("Segoe UI", 9.75F, FontStyle.Underline, GraphicsUnit.Point, 0);
+            label5.Font = new Font("Times New Roman", 9.75F, FontStyle.Bold | FontStyle.Underline, GraphicsUnit.Point, 0);
             label5.ForeColor = SystemColors.ActiveCaptionText;
             label5.Location = new Point(103, 7);
             label5.Name = "label5";
-            label5.Size = new Size(104, 17);
+            label5.Size = new Size(99, 15);
             label5.TabIndex = 1;
             label5.Text = "Enter to Search :";
             // 
@@ -171,15 +191,16 @@
             // 
             textBox1.Location = new Point(3, 27);
             textBox1.Name = "textBox1";
-            textBox1.Size = new Size(312, 23);
+            textBox1.Size = new Size(312, 21);
             textBox1.TabIndex = 2;
             // 
             // panel7
             // 
-            panel7.BackColor = Color.Ivory;
+            panel7.BackColor = Color.Beige;
             panel7.BorderStyle = BorderStyle.Fixed3D;
             panel7.Controls.Add(label3);
             panel7.Controls.Add(comboBox1);
+            panel7.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
             panel7.Location = new Point(665, 105);
             panel7.Name = "panel7";
             panel7.Size = new Size(330, 165);
@@ -187,11 +208,12 @@
             // 
             // panel1
             // 
-            panel1.BackColor = Color.LightYellow;
+            panel1.BackColor = Color.Beige;
             panel1.BorderStyle = BorderStyle.Fixed3D;
             panel1.Controls.Add(label2);
             panel1.Controls.Add(ExportButton);
             panel1.Controls.Add(ImportButton);
+            panel1.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
             panel1.Location = new Point(665, 276);
             panel1.Name = "panel1";
             panel1.Size = new Size(330, 176);
@@ -200,11 +222,11 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 9.75F, FontStyle.Underline, GraphicsUnit.Point, 0);
+            label2.Font = new Font("Times New Roman", 9.75F, FontStyle.Bold | FontStyle.Underline, GraphicsUnit.Point, 0);
             label2.ForeColor = SystemColors.ActiveCaptionText;
             label2.Location = new Point(103, 23);
             label2.Name = "label2";
-            label2.Size = new Size(131, 17);
+            label2.Size = new Size(118, 15);
             label2.TabIndex = 4;
             label2.Text = "Choose your option :";
             // 
@@ -230,7 +252,7 @@
             // 
             // panel2
             // 
-            panel2.BackColor = Color.LightYellow;
+            panel2.BackColor = Color.Beige;
             panel2.BorderStyle = BorderStyle.Fixed3D;
             panel2.Controls.Add(button5);
             panel2.Controls.Add(button3);
@@ -243,6 +265,7 @@
             // 
             // button5
             // 
+            button5.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
             button5.Location = new Point(492, 32);
             button5.Name = "button5";
             button5.Size = new Size(90, 38);
@@ -252,6 +275,7 @@
             // 
             // button3
             // 
+            button3.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
             button3.Location = new Point(180, 32);
             button3.Name = "button3";
             button3.Size = new Size(90, 38);
@@ -262,6 +286,7 @@
             // 
             // button4
             // 
+            button4.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
             button4.Location = new Point(340, 32);
             button4.Name = "button4";
             button4.Size = new Size(90, 38);
@@ -272,6 +297,7 @@
             // 
             // button2
             // 
+            button2.Font = new Font("Times New Roman", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button2.Location = new Point(30, 32);
             button2.Name = "button2";
             button2.Size = new Size(90, 38);
