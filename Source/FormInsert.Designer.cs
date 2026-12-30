@@ -122,6 +122,7 @@
             richTextBox1.Location = new Point(357, 152);
             richTextBox1.Name = "richTextBox1";
             richTextBox1.Size = new Size(209, 150);
+            richTextBox1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
             richTextBox1.TabIndex = 7;
             richTextBox1.Text = "";
             richTextBox1.BackColor = Color.FromArgb(255, 251, 235);
@@ -143,6 +144,7 @@
             dateTimePicker1.Location = new Point(357, 76);
             dateTimePicker1.Name = "dateTimePicker1";
             dateTimePicker1.Size = new Size(209, 21);
+            dateTimePicker1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             dateTimePicker1.TabIndex = 9;
             dateTimePicker1.CalendarMonthBackground = Color.White;
             dateTimePicker1.CalendarTitleBackColor = Color.FromArgb(31, 41, 55);
@@ -164,6 +166,7 @@
             textBox4.Location = new Point(357, 351);
             textBox4.Name = "textBox4";
             textBox4.Size = new Size(209, 21);
+            textBox4.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             textBox4.TabIndex = 12;
             textBox4.BackColor = Color.FromArgb(255, 251, 235);
             textBox4.ForeColor = Color.FromArgb(31, 41, 55);
@@ -184,6 +187,7 @@
             button1.Location = new Point(53, 351);
             button1.Name = "button1";
             button1.Size = new Size(116, 56);
+            button1.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             button1.TabIndex = 13;
             button1.Text = "Save Informations";
             button1.BackColor = Color.FromArgb(34, 197, 94);
@@ -197,7 +201,8 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            AutoSizeMode = AutoSizeMode.GrowOnly;
+            MinimumSize = new Size(578, 439);
             BackColor = Color.FromArgb(255, 247, 237);
             ClientSize = new Size(578, 439);
             Controls.Add(button1);
@@ -214,7 +219,7 @@
             Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(label1);
-            FormBorderStyle = FormBorderStyle.FixedToolWindow;
+            FormBorderStyle = FormBorderStyle.Sizable;
             Name = "FormInsert";
             Text = "FormInsert";
             Load += InsertForm_Load;

@@ -99,6 +99,8 @@
             dataGridView1.Location = new Point(12, 105);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.Size = new Size(644, 369);
+            dataGridView1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView1.TabIndex = 4;
             dataGridView1.TabStop = false;
             // 
@@ -166,6 +168,7 @@
             panel6.Location = new Point(665, 458);
             panel6.Name = "panel6";
             panel6.Size = new Size(330, 128);
+            panel6.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             panel6.TabIndex = 20;
             // 
             // button15
@@ -212,6 +215,7 @@
             panel7.Location = new Point(665, 105);
             panel7.Name = "panel7";
             panel7.Size = new Size(330, 165);
+            panel7.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             panel7.TabIndex = 20;
             // 
             // panel1
@@ -225,6 +229,7 @@
             panel1.Location = new Point(665, 276);
             panel1.Name = "panel1";
             panel1.Size = new Size(330, 176);
+            panel1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             panel1.TabIndex = 21;
             // 
             // label2
@@ -277,6 +282,7 @@
             panel2.Location = new Point(12, 480);
             panel2.Name = "panel2";
             panel2.Size = new Size(644, 106);
+            panel2.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             panel2.TabIndex = 22;
             // 
             // button5
@@ -289,6 +295,7 @@
             button5.Location = new Point(492, 32);
             button5.Name = "button5";
             button5.Size = new Size(90, 38);
+            button5.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             button5.TabIndex = 2;
             button5.Text = "Refresh";
             button5.UseVisualStyleBackColor = false;
@@ -342,6 +349,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            MinimumSize = new Size(1000, 598);
             BackColor = Color.FromArgb(255, 247, 237);
             BackgroundImageLayout = ImageLayout.Center;
             ClientSize = new Size(1010, 598);
@@ -351,7 +359,7 @@
             Controls.Add(panel7);
             Controls.Add(dataGridView1);
             Controls.Add(label1);
-            FormBorderStyle = FormBorderStyle.FixedToolWindow;
+            FormBorderStyle = FormBorderStyle.Sizable;
             Name = "Form1";
             Text = "Student Management Application";
             Load += MainForm_Load;

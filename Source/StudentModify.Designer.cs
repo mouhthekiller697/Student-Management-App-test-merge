@@ -96,6 +96,7 @@
             richTextBox1.Location = new Point(381, 169);
             richTextBox1.Name = "richTextBox1";
             richTextBox1.Size = new Size(209, 150);
+            richTextBox1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
             richTextBox1.TabIndex = 21;
             richTextBox1.Text = "";
             richTextBox1.BackColor = Color.FromArgb(255, 251, 235);
@@ -179,6 +180,7 @@
             textBox4.Location = new Point(376, 102);
             textBox4.Name = "textBox4";
             textBox4.Size = new Size(209, 21);
+            textBox4.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             textBox4.TabIndex = 26;
             textBox4.BackColor = Color.FromArgb(255, 251, 235);
             textBox4.ForeColor = Color.FromArgb(31, 41, 55);
@@ -189,6 +191,7 @@
             textBox5.Location = new Point(381, 371);
             textBox5.Name = "textBox5";
             textBox5.Size = new Size(209, 21);
+            textBox5.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             textBox5.TabIndex = 28;
             textBox5.BackColor = Color.FromArgb(255, 251, 235);
             textBox5.ForeColor = Color.FromArgb(31, 41, 55);
@@ -199,6 +202,7 @@
             button2.Location = new Point(178, 368);
             button2.Name = "button2";
             button2.Size = new Size(116, 53);
+            button2.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             button2.TabIndex = 29;
             button2.Text = "Undo";
             button2.BackColor = Color.FromArgb(100, 116, 139);
@@ -213,6 +217,7 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(255, 247, 237);
+            MinimumSize = new Size(637, 450);
             ClientSize = new Size(637, 450);
             Controls.Add(button2);
             Controls.Add(textBox5);
@@ -229,7 +234,7 @@
             Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(label1);
-            FormBorderStyle = FormBorderStyle.FixedToolWindow;
+            FormBorderStyle = FormBorderStyle.Sizable;
             Name = "StudentModify";
             Text = "StudentModify";
             ResumeLayout(false);
