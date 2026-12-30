@@ -1,53 +1,69 @@
 # Student Management App
 
-A C# Windows Forms application for managing student records stored in PostgreSQL. The app supports listing, inserting, modifying, deleting, searching, sorting, resetting the view, and exporting the currently displayed records as CSV.
+A Windows Forms student manager that stores records in PostgreSQL. It supports listing, inserting, modifying, deleting, searching, sorting, resetting the view, and exporting the displayed students to CSV.
 
 ## Requirements
 
-- Windows with .NET 8 SDK and Visual Studio 2022 (or another Windows Forms-capable .NET environment).
-- PostgreSQL server.
-- Npgsql 10.0.4, restored automatically from the project file.
+- Windows, Visual Studio 2022, and the .NET 8 SDK.
+- PostgreSQL installed and running.
+- Npgsql is restored automatically from the project; no separate package installation is needed.
 
-## Set up PostgreSQL
+## 1. Start PostgreSQL and create the database
 
-1. In `psql` or the PostgreSQL SQL Shell, create and connect to a database:
+Install PostgreSQL if needed. The Windows installer normally starts the PostgreSQL server as a service. If it is stopped, open **Services** from the Start menu and start the service named `postgresql-x64-...`.
 
-   ```sql
-   CREATE DATABASE student_management;
-   \connect student_management
-   ```
+Open **SQL Shell (psql)** from the Start menu. At the prompts, use the local server settings (press Enter to accept each default):
 
-2. Run the repository's `database.sql` script from `psql`:
+```text
+Server [localhost]:
+Database [postgres]:
+Port [5432]:
+Username [postgres]:
+Password for user postgres:
+```
 
-   ```text
-   \i 'C:/path/to/StudentManagementAppSQL/database.sql'
-   ```
+Enter the password you chose when installing PostgreSQL. At the `postgres=#` prompt, create the app database and connect to it:
 
-   It creates the `student` table defined in the lab sheet and seeds the sample students only when the table is empty. The SQL can be run again safely.
-3. Configure the app's connection string in the `STUDENT_MANAGEMENT_DB` environment variable. For PowerShell, to set it for your Windows user:
+```sql
+CREATE DATABASE student_management;
+\connect student_management
+```
 
-   ```powershell
-   [Environment]::SetEnvironmentVariable(
-       "STUDENT_MANAGEMENT_DB",
-       "Host=localhost;Port=5432;Database=student_management;Username=postgres;Password=your_password",
-       "User")
-   ```
+## 2. Create and seed the student table
 
-   Restart Visual Studio after setting the variable. Do not commit real database passwords to the repository.
+In SQL Shell, run the `database.sql` script from this repository. Replace the example path with the actual location where you saved the repository. Use forward slashes in the path:
 
-## Run
+```text
+\i 'C:/path/to/StudentManagementAppSQL/database.sql'
+```
 
-Open `StudentManagementApp.sln` in Visual Studio 2022, restore NuGet packages, and run the `StudentManagementApp` project. The main form connects to PostgreSQL and loads the students when it starts.
+The script creates the `student` table using the lab sheet's schema and inserts its sample students if the table is empty. Check that the setup worked:
 
-## Use
+```sql
+SELECT * FROM student;
+```
 
-- **Insert** creates a student; PostgreSQL assigns the ID.
-- **Modify** updates a selected student's details. Its ID is shown read-only.
+## 3. Configure and run the application
+
+The app reads its PostgreSQL connection string from the `STUDENT_MANAGEMENT_DB` environment variable. In PowerShell, replace `your_password` with the PostgreSQL password you set during installation:
+
+```powershell
+setx STUDENT_MANAGEMENT_DB "Host=localhost;Port=5432;Database=student_management;Username=postgres;Password=your_password"
+```
+
+Close and reopen Visual Studio so it receives the new environment variable. Open `StudentManagementApp.sln`, let Visual Studio restore NuGet packages, then run the `StudentManagementApp` project. The main form connects to PostgreSQL and loads the students on startup.
+
+Do not put a real database password in source files or commit it to the repository.
+
+## Using the application
+
+- **Insert** adds a student; PostgreSQL assigns the ID.
+- **Modify** updates a selected student's details. The ID cannot be changed.
 - **Delete** removes the selected student after confirmation.
-- **Search** matches first name, last name, or email without regard to case; surrounding search spaces are ignored.
+- **Search** finds first names, last names, or emails, ignoring case and extra spaces.
 - **Sort by** orders records by student ID, last name, or birth date.
-- **Reset View** clears the search and sorting and reloads every student.
-- **Export** writes the records currently visible in the grid to a CSV file.
-- **Undo** on the modify form restores the values from when that form was opened.
+- **Reset View** clears the search and sorting and reloads all students.
+- **Export** saves the students currently visible in the grid as CSV.
+- **Undo** on the modify form restores that student's values from when the form opened.
 
-All database queries use parameters. Insert and modify validate names, birth dates (age 17–30), addresses, and email addresses before saving.
+Names, birth dates (age 17–30), addresses, and email addresses are validated before insert or update.
