@@ -1,7 +1,7 @@
 using Npgsql;
 using System.Text.RegularExpressions;
 
-namespace StudentManagementApp;
+namespace StudentManagementSqlMode;
 
 internal sealed class StudentRepository
 {

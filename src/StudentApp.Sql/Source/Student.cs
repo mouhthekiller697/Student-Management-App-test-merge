@@ -1,4 +1,4 @@
-namespace StudentManagementApp;
+namespace StudentManagementSqlMode;
 
 internal sealed record Student(
     int Id,

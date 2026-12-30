@@ -1,4 +1,4 @@
-namespace StudentManagementApp
+namespace StudentManagementFileMode
 {
     internal static class Program
     {

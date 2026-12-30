@@ -9,4 +9,20 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Compile Include="../../StudentApp.File/Source/**/*.cs"
+             Exclude="../../StudentApp.File/Source/Program.cs"
+             Link="StudentApp.File/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="../../StudentApp.Sql/Source/**/*.cs"
+             Exclude="../../StudentApp.Sql/Source/Program.cs"
+             Link="StudentApp.Sql/%(RecursiveDir)%(Filename)%(Extension)" />
+    <None Include="../../StudentApp.File/data.txt"
+          Link="data.txt"
+          CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Npgsql" Version="10.0.4" />
+  </ItemGroup>
+
 </Project>

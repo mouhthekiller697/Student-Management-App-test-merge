@@ -1,4 +1,4 @@
-﻿namespace StudentManagementApp
+﻿namespace StudentManagementFileMode
 {
     partial class StudentModify
     {

@@ -1,4 +1,4 @@
-namespace StudentManagementApp
+namespace StudentManagementSqlMode
 {
     public partial class Form1 : Form
     {

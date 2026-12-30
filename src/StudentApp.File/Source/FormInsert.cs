@@ -1,5 +1,5 @@
 ﻿using System;
-namespace StudentManagementApp
+namespace StudentManagementFileMode
 {
     public partial class FormInsert : Form
     {

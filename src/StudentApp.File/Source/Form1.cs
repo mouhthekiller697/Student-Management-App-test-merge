@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace StudentManagementApp
+namespace StudentManagementFileMode
 {
     public partial class Form1 : Form
     {

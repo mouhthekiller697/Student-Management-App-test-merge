@@ -1,6 +1,6 @@
 using System.Net.Mail;
 
-namespace StudentManagementApp;
+namespace StudentManagementSqlMode;
 
 internal static class StudentValidation
 {

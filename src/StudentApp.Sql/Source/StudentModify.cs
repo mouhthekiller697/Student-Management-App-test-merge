@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace StudentManagementApp
+namespace StudentManagementSqlMode
 {
     public partial class StudentModify : Form
     {

@@ -1,4 +1,4 @@
-﻿namespace StudentManagementApp
+﻿namespace StudentManagementSqlMode
 {
     partial class StudentModify
     {
