@@ -5,6 +5,7 @@ namespace StudentManagementApp;
 
 internal sealed class StudentRepository
 {
+    private const string ConnectionString = "Host=localhost;Port=5432;Username=postgres;Password=123";
     private const string SelectColumns = "id, first_name, last_name, birthdate, address, email";
 
     private static readonly IReadOnlyDictionary<string, string> SortColumns =
@@ -17,14 +18,7 @@ internal sealed class StudentRepository
 
     private static NpgsqlConnection OpenConnection()
     {
-        string? connectionString = Environment.GetEnvironmentVariable("STUDENT_MANAGEMENT_DB");
-        if (string.IsNullOrWhiteSpace(connectionString))
-        {
-            throw new InvalidOperationException(
-                "Set the STUDENT_MANAGEMENT_DB environment variable to your PostgreSQL connection string.");
-        }
-
-        var connection = new NpgsqlConnection(connectionString);
+        var connection = new NpgsqlConnection(ConnectionString);
         connection.Open();
         return connection;
     }
