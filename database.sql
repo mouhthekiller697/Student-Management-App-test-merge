@@ -1,4 +1,3 @@
-BEGIN;
 
 CREATE TABLE IF NOT EXISTS student (
     id SERIAL PRIMARY KEY,
@@ -28,5 +27,3 @@ FROM (VALUES
     ('Sabrina', 'Ben Aissi', DATE '2004-03-23', 'city 2030 Logts Ben Aknoun Alger', 'sabrina.benaissi@ensia.edu.dz')
 ) AS seed(first_name, last_name, birthdate, address, email)
 WHERE NOT EXISTS (SELECT 1 FROM student);
-
-COMMIT;
