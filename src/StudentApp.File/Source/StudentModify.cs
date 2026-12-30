@@ -1,0 +1,215 @@
+﻿using System;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Windows.Forms;
+
+namespace StudentManagementFileMode
+{
+    public partial class StudentModify : Form
+    {
+        private string filePath => Form1.DataFilePath;
+        private readonly string originalID;
+
+        // Starting values when the form opens
+        private readonly string startId;
+        private readonly string startFirstName;
+        private readonly string startLastName;
+        private readonly string startBirthDate;
+        private readonly string startAddress;
+        private readonly string startEmail;
+
+        // Tracks whether the user changed anything
+        private bool hasChanges = false;
+        private bool isSettingText = false;
+
+        public StudentModify()
+        {
+            InitializeComponent();
+            button2.Enabled = false;
+            HookTextChangedEvents();
+        }
+
+        public StudentModify(string id, string firstName, string lastName, string birthDate, string address, string email)
+        {
+            InitializeComponent();
+            HookTextChangedEvents();
+
+            originalID = id;
+            startId = id;
+            startFirstName = firstName;
+            startLastName = lastName;
+            startBirthDate = birthDate;
+            startAddress = address;
+            startEmail = email;
+
+            PutOriginalValuesInBoxes();
+        }
+
+        private void HookTextChangedEvents()
+        {
+            textBox1.TextChanged += FieldChanged;
+            textBox2.TextChanged += FieldChanged;
+            textBox3.TextChanged += FieldChanged;
+            textBox4.TextChanged += FieldChanged;
+            richTextBox1.TextChanged += FieldChanged;
+            textBox5.TextChanged += FieldChanged;
+        }
+
+        private void FieldChanged(object sender, EventArgs e)
+        {
+            if (isSettingText) return;
+
+            hasChanges = true;
+            button2.Enabled = true;
+        }
+
+        private void PutOriginalValuesInBoxes()
+        {
+            isSettingText = true;
+
+            textBox1.Text = startId;
+            textBox2.Text = startFirstName;
+            textBox3.Text = startLastName;
+            textBox4.Text = startBirthDate;
+            richTextBox1.Text = startAddress;
+            textBox5.Text = startEmail;
+
+            isSettingText = false;
+
+            hasChanges = false;
+            button2.Enabled = false;
+        }
+
+        private void SaveChangesButton_Click(object sender, EventArgs e)
+        {
+            string idText = textBox1.Text.Trim();
+            string firstName = textBox2.Text.Trim();
+            string lastName = textBox3.Text.Trim();
+            string dateText = textBox4.Text.Trim();
+            string address = richTextBox1.Text.Trim();
+            string email = textBox5.Text.Trim();
+
+            if (!int.TryParse(idText, out int newStudentId))
+            {
+                MessageBox.Show("Please enter a valid numeric Student ID.");
+                textBox1.Focus();
+                return;
+            }
+
+            if (string.IsNullOrEmpty(firstName) || !firstName.All(char.IsLetter))
+            {
+                MessageBox.Show("First Name must contain letters only.");
+                textBox2.Focus();
+                return;
+            }
+
+            if (string.IsNullOrEmpty(lastName) || !lastName.All(char.IsLetter))
+            {
+                MessageBox.Show("Last Name must contain letters only.");
+                textBox3.Focus();
+                return;
+            }
+
+            if (!DateTime.TryParseExact(dateText, "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime birthDate))
+            {
+                MessageBox.Show("Enter a valid date in dd/MM/yyyy format.");
+                textBox4.Focus();
+                return;
+            }
+
+            DateTime today = DateTime.Today;
+            if (birthDate.Date > today)
+            {
+                MessageBox.Show("Birth date cannot be in the future.");
+                textBox4.Focus();
+                return;
+            }
+
+            int age = today.Year - birthDate.Year;
+            if (birthDate.Date > today.AddYears(-age))
+            {
+                age--;
+            }
+
+            if (age < 17 || age > 30)
+            {
+                MessageBox.Show("Age must be between 17 and 30.");
+                textBox4.Focus();
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(address))
+            {
+                MessageBox.Show("Address cannot be empty.");
+                richTextBox1.Focus();
+                return;
+            }
+
+            if (!email.EndsWith("@ensia.edu.dz", StringComparison.OrdinalIgnoreCase))
+            {
+                MessageBox.Show("Email must end with @ensia.edu.dz.");
+                textBox5.Focus();
+                return;
+            }
+
+            if (!File.Exists(filePath))
+            {
+                MessageBox.Show("Data file not found.");
+                return;
+            }
+
+            string[] lines = File.ReadAllLines(filePath);
+            string newIdString = newStudentId.ToString();
+            bool updated = false;
+
+            for (int i = 0; i < lines.Length; i++)
+            {
+                if (string.IsNullOrWhiteSpace(lines[i])) continue;
+
+                string[] parts = lines[i].Split(',');
+                if (parts.Length != 6) continue;
+                string currentId = parts[0].Trim();
+
+                if (newIdString != originalID?.Trim() && currentId == newIdString)
+                {
+                    MessageBox.Show("A student with this Student ID already exists.");
+                    textBox1.Focus();
+                    return;
+                }
+
+                if (currentId == originalID?.Trim())
+                {
+                    string cleanAddress = address.Replace("\r", " ").Replace("\n", " ");
+                    lines[i] = $"{newIdString},{firstName},{lastName},{birthDate:dd/MM/yyyy},{cleanAddress},{email}";
+                    updated = true;
+                }
+            }
+
+            if (!updated)
+            {
+                MessageBox.Show("Student ID not found.");
+                return;
+            }
+
+            File.WriteAllLines(filePath, lines);
+            DialogResult = DialogResult.OK;
+            Close();
+        }
+        private void UndoButton_Click(object sender, EventArgs e)
+        {
+            if (!hasChanges) return;
+
+            DialogResult choice = MessageBox.Show(
+                "Reset all fields back to the original values?",
+                "Undo",
+                MessageBoxButtons.YesNo
+            );
+
+            if (choice == DialogResult.Yes)
+            {
+                PutOriginalValuesInBoxes();
+            }
+        }
+    }
+}
