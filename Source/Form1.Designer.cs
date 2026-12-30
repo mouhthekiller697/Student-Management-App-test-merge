@@ -48,7 +48,6 @@
             panel1 = new Panel();
             label2 = new Label();
             ExportButton = new Button();
-            ImportButton = new Button();
             panel2 = new Panel();
             button5 = new Button();
             button3 = new Button();
@@ -139,7 +138,7 @@
             comboBox1.BackColor = Color.FromArgb(255, 251, 235);
             comboBox1.ForeColor = Color.FromArgb(67, 20, 7);
             comboBox1.FormattingEnabled = true;
-            comboBox1.Items.AddRange(new object[] { "All Informations", "StudentID", "FirstName", "LastName", "BirthDate", "Address", "Email" });
+            comboBox1.Items.AddRange(new object[] { "No sorting", "StudentID", "LastName", "BirthDate" });
             comboBox1.Location = new Point(88, 7);
             comboBox1.Name = "comboBox1";
             comboBox1.Size = new Size(232, 23);
@@ -155,7 +154,7 @@
             label3.Name = "label3";
             label3.Size = new Size(84, 15);
             label3.TabIndex = 14;
-            label3.Text = "Enter to Sort :";
+            label3.Text = "Sort by :";
             // 
             // panel6
             // 
@@ -224,7 +223,6 @@
             panel1.BorderStyle = BorderStyle.Fixed3D;
             panel1.Controls.Add(label2);
             panel1.Controls.Add(ExportButton);
-            panel1.Controls.Add(ImportButton);
             panel1.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
             panel1.Location = new Point(665, 276);
             panel1.Name = "panel1";
@@ -241,7 +239,7 @@
             label2.Name = "label2";
             label2.Size = new Size(118, 15);
             label2.TabIndex = 4;
-            label2.Text = "Choose your option :";
+            label2.Text = "Export visible students :";
             // 
             // ExportButton
             // 
@@ -249,7 +247,7 @@
             ExportButton.FlatAppearance.BorderSize = 0;
             ExportButton.FlatStyle = FlatStyle.Flat;
             ExportButton.ForeColor = Color.White;
-            ExportButton.Location = new Point(44, 60);
+            ExportButton.Location = new Point(117, 60);
             ExportButton.Name = "ExportButton";
             ExportButton.Size = new Size(90, 38);
             ExportButton.TabIndex = 1;
@@ -257,19 +255,6 @@
             ExportButton.UseVisualStyleBackColor = false;
             ExportButton.Click += ExportButton_Click;
             // 
-            // ImportButton
-            // 
-            ImportButton.BackColor = Color.FromArgb(14, 165, 233);
-            ImportButton.FlatAppearance.BorderSize = 0;
-            ImportButton.FlatStyle = FlatStyle.Flat;
-            ImportButton.ForeColor = Color.White;
-            ImportButton.Location = new Point(185, 60);
-            ImportButton.Name = "ImportButton";
-            ImportButton.Size = new Size(90, 38);
-            ImportButton.TabIndex = 0;
-            ImportButton.Text = "Import";
-            ImportButton.UseVisualStyleBackColor = false;
-            ImportButton.Click += ImportButton_Click;
             // 
             // panel2
             // 
@@ -297,7 +282,7 @@
             button5.Size = new Size(90, 38);
             button5.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             button5.TabIndex = 2;
-            button5.Text = "Refresh";
+            button5.Text = "Reset View";
             button5.UseVisualStyleBackColor = false;
             // 
             // button3
@@ -393,7 +378,6 @@
         private TextBox textBox1;
         private Panel panel7;
         private Panel panel1;
-        private Button ImportButton;
         private Button ExportButton;
         private Panel panel2;
         private Button button5;

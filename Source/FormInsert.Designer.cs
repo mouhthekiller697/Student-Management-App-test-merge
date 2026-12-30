@@ -65,12 +65,13 @@
             label2.Size = new Size(69, 15);
             label2.TabIndex = 1;
             label2.Text = "StudentID :";
+            label2.Visible = false;
             // 
             // label3
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
-            label3.Location = new Point(22, 166);
+            label3.Location = new Point(23, 93);
             label3.Name = "label3";
             label3.Size = new Size(73, 15);
             label3.TabIndex = 2;
@@ -80,7 +81,7 @@
             // 
             label4.AutoSize = true;
             label4.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
-            label4.Location = new Point(23, 234);
+            label4.Location = new Point(23, 166);
             label4.Name = "label4";
             label4.Size = new Size(70, 15);
             label4.TabIndex = 3;
@@ -93,13 +94,14 @@
             textBox1.Name = "textBox1";
             textBox1.Size = new Size(100, 21);
             textBox1.TabIndex = 4;
+            textBox1.Visible = false;
             textBox1.BackColor = Color.FromArgb(255, 251, 235);
             textBox1.ForeColor = Color.FromArgb(31, 41, 55);
             // 
             // textBox2
             // 
             textBox2.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
-            textBox2.Location = new Point(93, 163);
+            textBox2.Location = new Point(94, 90);
             textBox2.Name = "textBox2";
             textBox2.Size = new Size(100, 21);
             textBox2.TabIndex = 5;
@@ -109,7 +111,7 @@
             // textBox3
             // 
             textBox3.Font = new Font("Times New Roman", 9F, FontStyle.Bold);
-            textBox3.Location = new Point(94, 231);
+            textBox3.Location = new Point(94, 163);
             textBox3.Name = "textBox3";
             textBox3.Size = new Size(100, 21);
             textBox3.TabIndex = 6;

@@ -129,6 +129,7 @@
             textBox1.Name = "textBox1";
             textBox1.Size = new Size(100, 21);
             textBox1.TabIndex = 18;
+            textBox1.ReadOnly = true;
             textBox1.BackColor = Color.FromArgb(255, 251, 235);
             textBox1.ForeColor = Color.FromArgb(31, 41, 55);
             // 

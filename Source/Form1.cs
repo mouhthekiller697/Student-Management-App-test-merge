@@ -1,79 +1,47 @@
-using System.Globalization;
-
 namespace StudentManagementApp
 {
     public partial class Form1 : Form
     {
+        internal static StudentRepository Repository { get; } = new();
+
+        private string? currentSearchTerm;
+
         public Form1()
         {
             InitializeComponent();
+            dataGridView1.ReadOnly = true;
+            dataGridView1.AllowUserToAddRows = false;
+            dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dataGridView1.MultiSelect = false;
+            comboBox1.SelectedIndex = 0;
             button5.Click += RefreshButton_Click;
         }
 
-        // All forms use the currently selected file, including imported files.
-        internal static string DataFilePath = Path.Combine(AppContext.BaseDirectory, "data.txt");
-        private string filePath => DataFilePath;
-
-
-        // Load valid student records into the table using the selected view.
-        private void LoadStudentsIntoGrid()
+        private bool LoadStudentsIntoGrid()
         {
             dataGridView1.Rows.Clear();
-
-            if (!File.Exists(filePath))
+            try
             {
-                File.Create(filePath).Close();
-                return;
-            }
+                List<Student> students = Repository.GetStudents(
+                    currentSearchTerm,
+                    comboBox1.SelectedItem?.ToString() == "No sorting" ? null : comboBox1.SelectedItem?.ToString());
 
-            string[] lines = File.ReadAllLines(filePath);
-
-            string choice = comboBox1.Text.Trim();
-
-            foreach (string line in lines)
-            {
-                if (string.IsNullOrWhiteSpace(line)) continue;
-                if (line.Count(c => c == ',') != 5) continue;
-
-                string[] parts = line.Split(',');
-
-                switch (choice)
+                foreach (Student student in students)
                 {
-                    case "StudentID":
-                        dataGridView1.Rows.Add(parts[0].Trim(), "", "", "", "", "");
-                        break;
-
-                    case "FirstName":
-                        dataGridView1.Rows.Add("", parts[1].Trim(), "", "", "", "");
-                        break;
-
-                    case "LastName":
-                        dataGridView1.Rows.Add("", "", parts[2].Trim(), "", "", "");
-                        break;
-
-                    case "BirthDate":
-                        dataGridView1.Rows.Add("", "", "", parts[3].Trim(), "", "");
-                        break;
-
-                    case "Address":
-                        dataGridView1.Rows.Add("", "", "", "", parts[4].Trim(), "");
-                        break;
-
-                    case "Email":
-                        dataGridView1.Rows.Add("", "", "", "", "", parts[5].Trim());
-                        break;
-
-                    default:
-                        dataGridView1.Rows.Add(
-                            parts[0].Trim(),
-                            parts[1].Trim(),
-                            parts[2].Trim(),
-                            parts[3].Trim(),
-                            parts[4].Trim(),
-                            parts[5].Trim()
-                        );
-                        break;
+                    dataGridView1.Rows.Add(
+                        student.Id,
+                        student.FirstName,
+                        student.LastName,
+                        student.BirthDate?.ToString("dd/MM/yyyy") ?? string.Empty,
+                        student.Address,
+                        student.Email);
                 }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                ShowDatabaseError(ex);
+                return false;
             }
         }
 
@@ -84,100 +52,67 @@ namespace StudentManagementApp
 
         private void SearchButton_Click(object sender, EventArgs e)
         {
-            // Step 1: Get the search term from the TextBox
-            string searchName = textBox1.Text.Trim();
-
-            // Step 2: Validate input
-            if (string.IsNullOrEmpty(searchName))
+            string searchTerm = textBox1.Text.Trim();
+            if (string.IsNullOrWhiteSpace(searchTerm))
             {
-                MessageBox.Show("Please enter a first name to search.");
+                MessageBox.Show("Enter a first name, last name, or email to search.", "Search",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
-            // Step 3: Clear the DataGridView to show only results
-            dataGridView1.Rows.Clear();
-
-            // Step 4: Read all lines from the file
-            if (!File.Exists(filePath))
+            currentSearchTerm = searchTerm;
+            if (LoadStudentsIntoGrid() && dataGridView1.Rows.Count == 0)
             {
-                MessageBox.Show("Data file not found.");
-                return;
-            }
-
-            string[] lines = File.ReadAllLines(filePath);
-
-            // Step 5: Loop through each line to find matches
-            bool found = false; // flag to check if any matches exist
-            foreach (string line in lines)
-            {
-                if (string.IsNullOrWhiteSpace(line))
-                    continue;
-
-                // Split the line into fields
-                string[] parts = line.Split(',');
-                if (parts.Length != 6)
-                    continue;
-
-                // Search the first name, last name, or email without adding a row twice.
-                if (parts[1].Trim().Equals(searchName, StringComparison.OrdinalIgnoreCase)
-                    || parts[2].Trim().Equals(searchName, StringComparison.OrdinalIgnoreCase)
-                    || parts[5].Trim().Equals(searchName, StringComparison.OrdinalIgnoreCase))
-
-                {
-                    // Add the matching row to the DataGridView
-                    dataGridView1.Rows.Add(parts);
-                    found = true;
-                }
-            }
-
-            // Step 6: Show message if no matches found
-            if (!found)
-            {
-                MessageBox.Show("No student found with the first name: " + searchName);
+                MessageBox.Show("No matching students were found.", "Search",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
-
-
 
         private void SortOption_SelectedIndexChanged(object sender, EventArgs e)
         {
-            LoadStudentsIntoGrid();
-        }
-
-        private void ImportButton_Click(object sender, EventArgs e)
-        {
-            using OpenFileDialog ofd = new OpenFileDialog();
-
-            if (ofd.ShowDialog() == DialogResult.OK)
+            if (IsHandleCreated)
             {
-                DataFilePath = ofd.FileName;
                 LoadStudentsIntoGrid();
             }
         }
 
         private void ExportButton_Click(object sender, EventArgs e)
         {
-            using SaveFileDialog sfd = new SaveFileDialog();
-
-            if (sfd.ShowDialog() == DialogResult.OK)
+            using var dialog = new SaveFileDialog
             {
-                List<string> lines = new List<string>();
+                Filter = "CSV files (*.csv)|*.csv|All files (*.*)|*.*",
+                DefaultExt = "csv",
+                AddExtension = true
+            };
 
+            if (dialog.ShowDialog() != DialogResult.OK)
+            {
+                return;
+            }
+
+            try
+            {
+                using var writer = new StreamWriter(dialog.FileName);
                 foreach (DataGridViewRow row in dataGridView1.Rows)
                 {
-                    if (!row.IsNewRow)
-                        lines.Add(string.Join(",", row.Cells.Cast<DataGridViewCell>().Select(c => c.Value?.ToString() ?? "")));
+                    string[] fields = row.Cells
+                        .Cast<DataGridViewCell>()
+                        .Select(cell => EscapeCsv(cell.Value?.ToString() ?? string.Empty))
+                        .ToArray();
+                    writer.WriteLine(string.Join(",", fields));
                 }
-
-                File.WriteAllLines(sfd.FileName, lines);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Could not export the displayed students: {ex.Message}", "Export error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private void InsertButton_Click(object sender, EventArgs e)
         {
-            FormInsert f = new FormInsert();
-
-            if (f.ShowDialog() == DialogResult.OK)
+            using var form = new FormInsert();
+            if (form.ShowDialog() == DialogResult.OK)
             {
                 LoadStudentsIntoGrid();
             }
@@ -187,26 +122,22 @@ namespace StudentManagementApp
         {
             if (dataGridView1.SelectedRows.Count == 0)
             {
-                MessageBox.Show("Please select a row to modify.");
+                MessageBox.Show("Select a student to modify.");
                 return;
             }
 
             DataGridViewRow row = dataGridView1.SelectedRows[0];
+            using var form = new StudentModify(
+                Convert.ToInt32(row.Cells[0].Value),
+                row.Cells[1].Value?.ToString() ?? string.Empty,
+                row.Cells[2].Value?.ToString() ?? string.Empty,
+                row.Cells[3].Value?.ToString() ?? string.Empty,
+                row.Cells[4].Value?.ToString() ?? string.Empty,
+                row.Cells[5].Value?.ToString() ?? string.Empty);
 
-            // Pass all values to the edit form
-            StudentModify f = new StudentModify(
-                row.Cells[0].Value.ToString(), // StudentID
-                row.Cells[1].Value.ToString(), // First Name
-                row.Cells[2].Value.ToString(), // Last Name
-                row.Cells[3].Value.ToString(), // Birth Date
-                row.Cells[4].Value.ToString(),
-                row.Cells[5].Value.ToString()// Address
-                                             // Email
-            );
-
-            if (f.ShowDialog() == DialogResult.OK)
+            if (form.ShowDialog() == DialogResult.OK)
             {
-                LoadStudentsIntoGrid(); // Refresh grid with updated data
+                LoadStudentsIntoGrid();
             }
         }
 
@@ -214,59 +145,52 @@ namespace StudentManagementApp
         {
             if (dataGridView1.SelectedRows.Count == 0)
             {
-                MessageBox.Show("Please select a row to delete.");
+                MessageBox.Show("Select a student to delete.");
                 return;
             }
-            DataGridViewRow selectedRow = dataGridView1.SelectedRows[0];
-            string studentID = selectedRow.Cells[0].Value?.ToString() ?? "";
 
-
+            int studentId = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells[0].Value);
             DialogResult result = MessageBox.Show(
                 "Do you really want to delete this student?",
-                "Confirm Deletion",
+                "Confirm deletion",
                 MessageBoxButtons.YesNo,
-                MessageBoxIcon.Warning
-            );
+                MessageBoxIcon.Warning);
 
-            if (result == DialogResult.Yes)
+            if (result != DialogResult.Yes)
             {
-                string[] lines = File.ReadAllLines(filePath);
-                List<string> updatedLines = new List<string>();
-
-
-                foreach (string line in lines)
-                {
-                    if (!line.StartsWith(studentID + ","))
-                    {
-                        updatedLines.Add(line);
-                    }
-                }
-
-                File.WriteAllLines(filePath, updatedLines.ToArray());
-
-                LoadStudentsIntoGrid();
-
-                MessageBox.Show("Student deleted successfully.");
+                return;
             }
-        }
-        private void RefreshButton_Click(object sender, EventArgs e)
-        {
-            LoadStudentsIntoGrid();
-        }
 
-        private void button15_Click(object sender, EventArgs e)
-        {
             try
             {
-
+                Repository.DeleteStudent(studentId);
                 LoadStudentsIntoGrid();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error refreshing data: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ShowDatabaseError(ex);
             }
         }
 
-    }
+        private void RefreshButton_Click(object? sender, EventArgs e)
+        {
+            currentSearchTerm = null;
+            textBox1.Clear();
+            comboBox1.SelectedIndex = 0;
+            LoadStudentsIntoGrid();
+        }
 
+        private static string EscapeCsv(string value)
+        {
+            return value.IndexOfAny([',', '"', '\r', '\n']) >= 0
+                ? $"\"{value.Replace("\"", "\"\"")}\""
+                : value;
+        }
+
+        private static void ShowDatabaseError(Exception exception)
+        {
+            MessageBox.Show($"The database operation failed: {exception.Message}", "Database error",
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
 }
