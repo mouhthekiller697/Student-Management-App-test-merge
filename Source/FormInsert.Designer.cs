@@ -48,6 +48,7 @@
             // 
             label1.AutoSize = true;
             label1.BackColor = Color.Transparent;
+            label1.ForeColor = Color.FromArgb(120, 53, 15);
             label1.Font = new Font("Times New Roman", 20.25F, FontStyle.Bold | FontStyle.Underline, GraphicsUnit.Point, 0);
             label1.Location = new Point(150, 9);
             label1.Name = "label1";
@@ -92,6 +93,8 @@
             textBox1.Name = "textBox1";
             textBox1.Size = new Size(100, 21);
             textBox1.TabIndex = 4;
+            textBox1.BackColor = Color.FromArgb(255, 251, 235);
+            textBox1.ForeColor = Color.FromArgb(31, 41, 55);
             // 
             // textBox2
             // 
@@ -100,6 +103,8 @@
             textBox2.Name = "textBox2";
             textBox2.Size = new Size(100, 21);
             textBox2.TabIndex = 5;
+            textBox2.BackColor = Color.FromArgb(255, 251, 235);
+            textBox2.ForeColor = Color.FromArgb(31, 41, 55);
             // 
             // textBox3
             // 
@@ -108,6 +113,8 @@
             textBox3.Name = "textBox3";
             textBox3.Size = new Size(100, 21);
             textBox3.TabIndex = 6;
+            textBox3.BackColor = Color.FromArgb(255, 251, 235);
+            textBox3.ForeColor = Color.FromArgb(31, 41, 55);
             // 
             // richTextBox1
             // 
@@ -117,6 +124,8 @@
             richTextBox1.Size = new Size(209, 150);
             richTextBox1.TabIndex = 7;
             richTextBox1.Text = "";
+            richTextBox1.BackColor = Color.FromArgb(255, 251, 235);
+            richTextBox1.ForeColor = Color.FromArgb(31, 41, 55);
             // 
             // label5
             // 
@@ -135,6 +144,9 @@
             dateTimePicker1.Name = "dateTimePicker1";
             dateTimePicker1.Size = new Size(209, 21);
             dateTimePicker1.TabIndex = 9;
+            dateTimePicker1.CalendarMonthBackground = Color.White;
+            dateTimePicker1.CalendarTitleBackColor = Color.FromArgb(31, 41, 55);
+            dateTimePicker1.CalendarTitleForeColor = Color.White;
             // 
             // label6
             // 
@@ -153,6 +165,8 @@
             textBox4.Name = "textBox4";
             textBox4.Size = new Size(209, 21);
             textBox4.TabIndex = 12;
+            textBox4.BackColor = Color.FromArgb(255, 251, 235);
+            textBox4.ForeColor = Color.FromArgb(31, 41, 55);
             // 
             // label7
             // 
@@ -172,15 +186,19 @@
             button1.Size = new Size(116, 56);
             button1.TabIndex = 13;
             button1.Text = "Save Informations";
-            button1.UseVisualStyleBackColor = true;
-            button1.Click += button1_Click;
+            button1.BackColor = Color.FromArgb(34, 197, 94);
+            button1.ForeColor = Color.White;
+            button1.FlatStyle = FlatStyle.Flat;
+            button1.FlatAppearance.BorderSize = 0;
+            button1.UseVisualStyleBackColor = false;
+            button1.Click += SaveStudentButton_Click;
             // 
             // FormInsert
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            BackColor = Color.LemonChiffon;
+            BackColor = Color.FromArgb(255, 247, 237);
             ClientSize = new Size(578, 439);
             Controls.Add(button1);
             Controls.Add(textBox4);
@@ -199,7 +217,7 @@
             FormBorderStyle = FormBorderStyle.FixedToolWindow;
             Name = "FormInsert";
             Text = "FormInsert";
-            Load += FormInsert_Load;
+            Load += InsertForm_Load;
             ResumeLayout(false);
             PerformLayout();
         }

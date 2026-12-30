@@ -7,12 +7,16 @@ namespace StudentManagementApp
         public Form1()
         {
             InitializeComponent();
+            button5.Click += RefreshButton_Click;
         }
 
-        string filePath = "C:\\Users\\Admin\\source\\repos\\StudentManagementApp\\data.txt";
+        // All forms use the currently selected file, including imported files.
+        internal static string DataFilePath = Path.Combine(AppContext.BaseDirectory, "data.txt");
+        private string filePath => DataFilePath;
 
 
-        private void LoadMemoFile()
+        // Load valid student records into the table using the selected view.
+        private void LoadStudentsIntoGrid()
         {
             dataGridView1.Rows.Clear();
 
@@ -23,6 +27,7 @@ namespace StudentManagementApp
             }
 
             string[] lines = File.ReadAllLines(filePath);
+
             string choice = comboBox1.Text.Trim();
 
             foreach (string line in lines)
@@ -46,7 +51,7 @@ namespace StudentManagementApp
                         dataGridView1.Rows.Add("", "", parts[2].Trim(), "", "", "");
                         break;
 
-                    case "Birthdate":
+                    case "BirthDate":
                         dataGridView1.Rows.Add("", "", "", parts[3].Trim(), "", "");
                         break;
 
@@ -72,12 +77,12 @@ namespace StudentManagementApp
             }
         }
 
-        private void Form1_Load(object sender, EventArgs e)
+        private void MainForm_Load(object sender, EventArgs e)
         {
-            LoadMemoFile();
+            LoadStudentsIntoGrid();
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void SearchButton_Click(object sender, EventArgs e)
         {
             // Step 1: Get the search term from the TextBox
             string searchName = textBox1.Text.Trim();
@@ -93,6 +98,12 @@ namespace StudentManagementApp
             dataGridView1.Rows.Clear();
 
             // Step 4: Read all lines from the file
+            if (!File.Exists(filePath))
+            {
+                MessageBox.Show("Data file not found.");
+                return;
+            }
+
             string[] lines = File.ReadAllLines(filePath);
 
             // Step 5: Loop through each line to find matches
@@ -104,23 +115,14 @@ namespace StudentManagementApp
 
                 // Split the line into fields
                 string[] parts = line.Split(',');
+                if (parts.Length != 6)
+                    continue;
 
-                // parts[1] is First Name (ID=0, First Name=1)
-                if (parts[1].Equals(searchName, StringComparison.OrdinalIgnoreCase))
-                {
-                    // Add the matching row to the DataGridView
-                    dataGridView1.Rows.Add(parts);
-                    found = true;
-                }
+                // Search the first name, last name, or email without adding a row twice.
+                if (parts[1].Trim().Equals(searchName, StringComparison.OrdinalIgnoreCase)
+                    || parts[2].Trim().Equals(searchName, StringComparison.OrdinalIgnoreCase)
+                    || parts[5].Trim().Equals(searchName, StringComparison.OrdinalIgnoreCase))
 
-                if (parts[2].Equals(searchName, StringComparison.OrdinalIgnoreCase))
-                {
-                    // Add the matching row to the DataGridView
-                    dataGridView1.Rows.Add(parts);
-                    found = true;
-                }
-
-                if (parts[5].Equals(searchName, StringComparison.OrdinalIgnoreCase))
                 {
                     // Add the matching row to the DataGridView
                     dataGridView1.Rows.Add(parts);
@@ -137,31 +139,25 @@ namespace StudentManagementApp
 
 
 
-        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        private void SortOption_SelectedIndexChanged(object sender, EventArgs e)
         {
-            LoadMemoFile();
+            LoadStudentsIntoGrid();
         }
 
         private void ImportButton_Click(object sender, EventArgs e)
         {
-
-            OpenFileDialog ofd = new OpenFileDialog();
+            using OpenFileDialog ofd = new OpenFileDialog();
 
             if (ofd.ShowDialog() == DialogResult.OK)
             {
-                filePath = ofd.FileName;
-                LoadMemoFile();
+                DataFilePath = ofd.FileName;
+                LoadStudentsIntoGrid();
             }
-            else
-            {
-                MessageBox.Show("Error in the import of the Data file!");
-            }
-
         }
 
         private void ExportButton_Click(object sender, EventArgs e)
         {
-            SaveFileDialog sfd = new SaveFileDialog();
+            using SaveFileDialog sfd = new SaveFileDialog();
 
             if (sfd.ShowDialog() == DialogResult.OK)
             {
@@ -177,17 +173,17 @@ namespace StudentManagementApp
             }
         }
 
-        private void button2_Click_1(object sender, EventArgs e)
+        private void InsertButton_Click(object sender, EventArgs e)
         {
             FormInsert f = new FormInsert();
 
             if (f.ShowDialog() == DialogResult.OK)
             {
-                LoadMemoFile();
+                LoadStudentsIntoGrid();
             }
         }
 
-        private void button3_Click_1(object sender, EventArgs e)
+        private void ModifyButton_Click(object sender, EventArgs e)
         {
             if (dataGridView1.SelectedRows.Count == 0)
             {
@@ -210,11 +206,11 @@ namespace StudentManagementApp
 
             if (f.ShowDialog() == DialogResult.OK)
             {
-                LoadMemoFile(); // Refresh grid with updated data
+                LoadStudentsIntoGrid(); // Refresh grid with updated data
             }
         }
 
-        private void button4_Click(object sender, EventArgs e)
+        private void DeleteButton_Click(object sender, EventArgs e)
         {
             if (dataGridView1.SelectedRows.Count == 0)
             {
@@ -222,8 +218,8 @@ namespace StudentManagementApp
                 return;
             }
             DataGridViewRow selectedRow = dataGridView1.SelectedRows[0];
+            string studentID = selectedRow.Cells[0].Value?.ToString() ?? "";
 
-            string studentID = selectedRow.Cells[0].Value.ToString();
 
             DialogResult result = MessageBox.Show(
                 "Do you really want to delete this student?",
@@ -248,10 +244,14 @@ namespace StudentManagementApp
 
                 File.WriteAllLines(filePath, updatedLines.ToArray());
 
-                LoadMemoFile();
+                LoadStudentsIntoGrid();
 
                 MessageBox.Show("Student deleted successfully.");
             }
+        }
+        private void RefreshButton_Click(object sender, EventArgs e)
+        {
+            LoadStudentsIntoGrid();
         }
 
         private void button15_Click(object sender, EventArgs e)
@@ -259,13 +259,14 @@ namespace StudentManagementApp
             try
             {
 
-                Form1_Load(sender, e);
+                LoadStudentsIntoGrid();
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Error refreshing data: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
     }
 
 }

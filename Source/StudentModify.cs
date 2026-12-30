@@ -8,7 +8,7 @@ namespace StudentManagementApp
 {
     public partial class StudentModify : Form
     {
-        private readonly string filePath = @"C:\Users\Admin\source\repos\StudentManagementApp\data.txt";
+        private string filePath => Form1.DataFilePath;
         private readonly string originalID;
 
         // Starting values when the form opens
@@ -81,7 +81,7 @@ namespace StudentManagementApp
             button2.Enabled = false;
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void SaveChangesButton_Click(object sender, EventArgs e)
         {
             string idText = textBox1.Text.Trim();
             string firstName = textBox2.Text.Trim();
@@ -168,6 +168,7 @@ namespace StudentManagementApp
                 if (string.IsNullOrWhiteSpace(lines[i])) continue;
 
                 string[] parts = lines[i].Split(',');
+                if (parts.Length != 6) continue;
                 string currentId = parts[0].Trim();
 
                 if (newIdString != originalID?.Trim() && currentId == newIdString)
@@ -195,7 +196,7 @@ namespace StudentManagementApp
             DialogResult = DialogResult.OK;
             Close();
         }
-        private void button2_Click(object sender, EventArgs e)
+        private void UndoButton_Click(object sender, EventArgs e)
         {
             if (!hasChanges) return;
 

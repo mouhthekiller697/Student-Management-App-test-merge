@@ -53,8 +53,12 @@
             button1.Size = new Size(116, 56);
             button1.TabIndex = 27;
             button1.Text = "Modify Informations";
-            button1.UseVisualStyleBackColor = true;
-            button1.Click += button1_Click;
+            button1.BackColor = Color.FromArgb(59, 130, 246);
+            button1.ForeColor = Color.White;
+            button1.FlatStyle = FlatStyle.Flat;
+            button1.FlatAppearance.BorderSize = 0;
+            button1.UseVisualStyleBackColor = false;
+            button1.Click += SaveChangesButton_Click;
             // 
             // label7
             // 
@@ -94,6 +98,8 @@
             richTextBox1.Size = new Size(209, 150);
             richTextBox1.TabIndex = 21;
             richTextBox1.Text = "";
+            richTextBox1.BackColor = Color.FromArgb(255, 251, 235);
+            richTextBox1.ForeColor = Color.FromArgb(31, 41, 55);
             // 
             // textBox3
             // 
@@ -102,6 +108,8 @@
             textBox3.Name = "textBox3";
             textBox3.Size = new Size(100, 21);
             textBox3.TabIndex = 20;
+            textBox3.BackColor = Color.FromArgb(255, 251, 235);
+            textBox3.ForeColor = Color.FromArgb(31, 41, 55);
             // 
             // textBox2
             // 
@@ -110,6 +118,8 @@
             textBox2.Name = "textBox2";
             textBox2.Size = new Size(100, 21);
             textBox2.TabIndex = 19;
+            textBox2.BackColor = Color.FromArgb(255, 251, 235);
+            textBox2.ForeColor = Color.FromArgb(31, 41, 55);
             // 
             // textBox1
             // 
@@ -118,6 +128,8 @@
             textBox1.Name = "textBox1";
             textBox1.Size = new Size(100, 21);
             textBox1.TabIndex = 18;
+            textBox1.BackColor = Color.FromArgb(255, 251, 235);
+            textBox1.ForeColor = Color.FromArgb(31, 41, 55);
             // 
             // label4
             // 
@@ -159,6 +171,7 @@
             label1.Size = new Size(338, 24);
             label1.TabIndex = 14;
             label1.Text = "Modify the Informations of a Student";
+            label1.ForeColor = Color.FromArgb(120, 53, 15);
             // 
             // textBox4
             // 
@@ -167,6 +180,8 @@
             textBox4.Name = "textBox4";
             textBox4.Size = new Size(209, 21);
             textBox4.TabIndex = 26;
+            textBox4.BackColor = Color.FromArgb(255, 251, 235);
+            textBox4.ForeColor = Color.FromArgb(31, 41, 55);
             // 
             // textBox5
             // 
@@ -175,6 +190,8 @@
             textBox5.Name = "textBox5";
             textBox5.Size = new Size(209, 21);
             textBox5.TabIndex = 28;
+            textBox5.BackColor = Color.FromArgb(255, 251, 235);
+            textBox5.ForeColor = Color.FromArgb(31, 41, 55);
             // 
             // button2
             // 
@@ -184,14 +201,18 @@
             button2.Size = new Size(116, 53);
             button2.TabIndex = 29;
             button2.Text = "Undo";
-            button2.UseVisualStyleBackColor = true;
-            button2.Click += button2_Click;
+            button2.BackColor = Color.FromArgb(100, 116, 139);
+            button2.ForeColor = Color.White;
+            button2.FlatStyle = FlatStyle.Flat;
+            button2.FlatAppearance.BorderSize = 0;
+            button2.UseVisualStyleBackColor = false;
+            button2.Click += UndoButton_Click;
             // 
             // StudentModify
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(192, 192, 255);
+            BackColor = Color.FromArgb(255, 247, 237);
             ClientSize = new Size(637, 450);
             Controls.Add(button2);
             Controls.Add(textBox5);
